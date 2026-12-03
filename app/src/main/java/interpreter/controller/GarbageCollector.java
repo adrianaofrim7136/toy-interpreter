@@ -22,7 +22,7 @@ public final class GarbageCollector {
         while (!toVisit.isEmpty()) {
             int address = toVisit.pop();
             if (heap.get(address) instanceof RefValue ref && reachable.add(ref.address()))
-                toVisit.push(ref.address());   // new address found, explore it too
+                toVisit.push(ref.address());   // new address found, exploring it
         }
         return reachable;
     }
