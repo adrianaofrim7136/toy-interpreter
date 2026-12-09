@@ -2,6 +2,7 @@ package interpreter.controller;
 
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.stmt.NopStmt;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
@@ -96,5 +97,23 @@ class ControllerTest {
         var s = run(Examples.EX10);
         assertEquals(List.of(new IntValue(4), new IntValue(3), new IntValue(2), new IntValue(1), new IntValue(0)),
                 s.getOut().toList());
+    }
+
+    @Test
+    void example11GivesTheExpectedResult() throws Exception {
+        var s = run(Examples.EX11);
+        var out = s.getOut().toList().stream().map(Object::toString).sorted().toList();
+        assertEquals(List.of("10", "30", "30", "32"), out);       // order may vary, so we sort
+        assertEquals(Map.of(1, new IntValue(30)), s.getHeap().getContent());
+        assertEquals(new IntValue(10), s.getSymTable().lookup("v"));
+    }
+
+    @Test
+    void removeCompletedPrgKeepsOnlyRunningStates() throws Exception {
+        PrgState running = PrgState.of(new NopStmt());
+        PrgState done = PrgState.of(new NopStmt());
+        done.getExeStack().pop();
+        var controller = new Controller(new Repository(running, dir.resolve("log.txt").toString()), false);
+        assertEquals(List.of(running), controller.removeCompletedPrg(List.of(running, done)));
     }
 }

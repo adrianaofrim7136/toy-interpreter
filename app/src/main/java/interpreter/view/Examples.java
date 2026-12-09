@@ -116,4 +116,18 @@ public class Examples {
                             new AssignStmt("v", new ArithExp(ArithOp.SUB, new VarExp("v"), num(1))))),
             new PrintStmt(new VarExp("v")));
 
+
+    public static final IStmt EX11 = seq(
+            new VarDeclStmt("v", new IntType()),
+            new VarDeclStmt("a", new RefType(new IntType())),
+            new AssignStmt("v", num(10)),
+            new NewStmt("a", num(22)),
+            new ForkStmt(seq(
+                    new WriteHeapStmt("a", num(30)),
+                    new AssignStmt("v", num(32)),
+                    new PrintStmt(new VarExp("v")),
+                    new PrintStmt(new ReadHeapExp(new VarExp("a"))))),
+            new PrintStmt(new VarExp("v")),
+            new PrintStmt(new ReadHeapExp(new VarExp("a"))));
+
 }

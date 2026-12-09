@@ -39,5 +39,14 @@ class GarbageCollectorTest {
                 1, new RefValue(2, new IntType()), 2, new RefValue(3, new IntType()), 3, new IntValue(9));
         assertEquals(Set.of(1, 2, 3), GarbageCollector.reachableAddresses(Set.of(1), chain));
     }
+
+    @Test
+    void keepsALocationReachableOnlyFromAChildThread() {
+        Map<Integer, IValue> heap = Map.of(1, new IntValue(20), 2, new IntValue(30));
+        List<IValue> allSymTables = List.of(                       // parent: (1, int); child: (2, int)
+                new RefValue(1, new IntType()), new RefValue(2, new IntType()));
+        var roots = GarbageCollector.getAddrFromSymTable(allSymTables);
+        assertEquals(Set.of(1, 2), GarbageCollector.safeGarbageCollector(roots, heap).keySet());
+    }
 }
 
