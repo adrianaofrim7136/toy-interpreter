@@ -10,6 +10,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Path;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 class RepositoryTest {
@@ -20,6 +21,13 @@ class RepositoryTest {
     void getCrtPrgReturnsTheStoredState() {
         var state = PrgState.of(new NopStmt());
         var repo = new Repository(state, dir.resolve("log.txt").toString());
-        assertSame(state, repo.getCrtPrg());
+        assertSame(state, repo.getPrgList().getFirst());
+    }
+
+    @Test
+    void getPrgListReturnsACopy() {
+        var repo = new Repository(PrgState.of(new NopStmt()), dir.resolve("log.txt").toString());
+        repo.getPrgList().clear();
+        assertEquals(1, repo.getPrgList().size());
     }
 }
