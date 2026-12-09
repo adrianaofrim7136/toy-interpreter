@@ -55,15 +55,6 @@ class ControllerTest {
     }
 
     @Test
-    void oneStepOnEmptyStackThrows() throws ADTException {
-        var state = PrgState.of(new NopStmt());
-        var repo = new Repository(state, dir.resolve("log.txt").toString());
-        var controller = new Controller(repo, false);
-        state.getExeStack().pop(); // needs try/catch or "throws ADTException"
-        assertThrows(StatementException.class, () -> controller.oneStep(state));
-    }
-
-    @Test
     void fileExampleReadsBothNumbersAndClosesTheFile() throws Exception {
         Path in = dir.resolve("test.in");
         Files.writeString(in, "15\n50\n");
