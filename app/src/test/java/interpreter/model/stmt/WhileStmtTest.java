@@ -20,7 +20,7 @@ class WhileStmtTest {
     @TempDir
     Path dir;
 
-    private PrgState runLoop(int n) throws MyException {   // int v; v = n; while (v > 0) (print(v); v = v - 1)
+    private PrgState runLoop(int n) throws Exception {   // int v; v = n; while (v > 0) (print(v); v = v - 1)
         IExp v = new VarExp("v");
         IStmt body = new CompStmt(new PrintStmt(v),
                 new AssignStmt("v", new ArithExp(ArithOp.SUB, v, new ValueExp(new IntValue(1)))));
@@ -33,9 +33,9 @@ class WhileStmtTest {
     }
 
     @Test
-    void loopRunsZeroTimes() throws MyException { assertEquals(0, runLoop(0).getOut().size()); }
-    @Test void loopRunsOnce() throws MyException { assertEquals(1, runLoop(1).getOut().size()); }
-    @Test void loopRunsSeveralTimes() throws MyException {
+    void loopRunsZeroTimes() throws Exception { assertEquals(0, runLoop(0).getOut().size()); }
+    @Test void loopRunsOnce() throws Exception { assertEquals(1, runLoop(1).getOut().size()); }
+    @Test void loopRunsSeveralTimes() throws Exception {
         var state = runLoop(3);
         assertEquals(3, state.getOut().size());
         assertEquals(new IntValue(0), state.getSymTable().lookup("v"));

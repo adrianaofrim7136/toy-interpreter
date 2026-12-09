@@ -1,10 +1,7 @@
 package interpreter.controller;
-import interpreter.exceptions.ADTException;
-import interpreter.exceptions.MyException;
-import interpreter.exceptions.StatementException;
+
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
-import interpreter.model.stmt.NopStmt;
 import interpreter.model.type.IntType;
 import interpreter.model.type.RefType;
 import interpreter.model.value.IntValue;
@@ -25,7 +22,7 @@ class ControllerTest {
     @TempDir
     Path dir;
 
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws Exception {
         PrgState state = PrgState.of(program);
         var repo = new Repository(state, dir.resolve("log.txt").toString());
         new Controller(repo, false).allStep();
@@ -33,24 +30,24 @@ class ControllerTest {
     }
 
     @Test
-    void example1PrintsTwo() throws MyException {
+    void example1PrintsTwo() throws Exception {
         PrgState state = run(Examples.EX1);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(2), state.getOut().get(0));
     }
 
     @Test
-    void example2PrintsEighteen() throws MyException {
+    void example2PrintsEighteen() throws Exception {
         assertEquals(new IntValue(18), run(Examples.EX2).getOut().get(0));
     }
 
     @Test
-    void example3PrintsTwo() throws MyException {
+    void example3PrintsTwo() throws Exception {
         assertEquals(new IntValue(2), run(Examples.EX3).getOut().get(0));
     }
 
     @Test
-    void example5PrintsFive() throws MyException {
+    void example5PrintsFive() throws Exception {
         assertEquals(new IntValue(5), run(Examples.EX5).getOut().get(0));
     }
 
@@ -75,27 +72,27 @@ class ControllerTest {
     }
 
 
-    @Test void example6() throws MyException {
+    @Test void example6() throws Exception {
         var s = run(Examples.EX6);
         assertEquals(new RefValue(1, new IntType()), s.getOut().get(0));
         assertEquals(new RefValue(2, new RefType(new IntType())), s.getOut().get(1));
         assertEquals(Map.of(1, new IntValue(20), 2, new RefValue(1, new IntType())), s.getHeap().getContent());
     }
-    @Test void example7() throws MyException {
+    @Test void example7() throws Exception {
         var s = run(Examples.EX7);
         assertEquals(new IntValue(20), s.getOut().get(0));
         assertEquals(new IntValue(25), s.getOut().get(1));
     }
-    @Test void example8() throws MyException {
+    @Test void example8() throws Exception {
         var s = run(Examples.EX8);
         assertEquals(new IntValue(20), s.getOut().get(0));
         assertEquals(new IntValue(35), s.getOut().get(1));
         assertEquals(Map.of(1, new IntValue(30)), s.getHeap().getContent());
     }
-    @Test void example9PrintsTwentyWithTheSafeCollector() throws MyException {
+    @Test void example9PrintsTwentyWithTheSafeCollector() throws Exception {
         assertEquals(new IntValue(20), run(Examples.EX9).getOut().get(0));
     }
-    @Test void example10CountsDown() throws MyException {
+    @Test void example10CountsDown() throws Exception {
         var s = run(Examples.EX10);
         assertEquals(List.of(new IntValue(4), new IntValue(3), new IntValue(2), new IntValue(1), new IntValue(0)),
                 s.getOut().toList());
