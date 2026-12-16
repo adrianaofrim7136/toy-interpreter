@@ -130,4 +130,17 @@ public class Examples {
             new PrintStmt(new VarExp("v")),
             new PrintStmt(new ReadHeapExp(new VarExp("a"))));
 
+
+    // bad example1: int v; v = true
+    public static final IStmt BAD1 = seq(
+            new VarDeclStmt("v", new IntType()),
+            new AssignStmt("v", new ValueExp(new BoolValue(true))));
+
+    // bad example2: bool c; c = true; (if c then int x else int x); print(x)
+    public static final IStmt BAD2 = seq(
+            new VarDeclStmt("c", new BoolType()),
+            new AssignStmt("c", new ValueExp(new BoolValue(true))),
+            new IfStmt(new VarExp("c"), new VarDeclStmt("x", new IntType()), new VarDeclStmt("x", new IntType())),
+            new PrintStmt(new VarExp("x")));
+
 }
