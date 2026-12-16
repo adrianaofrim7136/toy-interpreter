@@ -41,7 +41,7 @@ public record NewStmt(String varName, IExp exp) implements IStmt { // S11
             throw new TypeCheckException("new: the variable has type " + typeVar + ", the expression has type " + typeExp);
         return typeEnv;
     }
-    
+
 
     @Override public String toString() {
         return "new(" + varName + ", " + exp + ")";
